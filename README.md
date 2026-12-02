@@ -71,7 +71,7 @@ Chia theo thời gian: huấn luyện 333 kỳ, xác thực 48 kỳ, kiểm tra 
 
 ## Trích dẫn
 
-Luận văn phát triển tiếp từ công bố:
+Luận văn phát triển tiếp từ nghiên cứu đã được công bố:
 
 Nguyen Thi Ngoc Anh, Nguyen Thi Xuan Hoa, Nguyen Thi Ha, Vu Hai Anh, Tran Ngoc Thang, Phuong Anh Nguyen.
 *Optimizing supply chain operations using advanced Time-Series Mixer models for demand forecasting and inventory under
