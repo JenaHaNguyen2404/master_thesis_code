@@ -9,29 +9,6 @@ sách tồn kho. Khác với Graph of Thoughts gốc, mỗi bước suy luận k
 toán: kiểm định thống kê quyết định việc biến đổi dữ liệu, các mô hình DLinear, TSMixer và iTransformer được huấn luyện
 và gộp lại, rồi chính sách tồn kho $(r, Q)$ được tính và đánh giá bằng mô phỏng Monte Carlo trên ba kịch bản nhu cầu.
 
-## Cấu trúc thư mục
-
-```
-agot_ts/                 package chính
-  config.py              tham số (Config)
-  data.py                đọc dữ liệu, chia train/val/test, khóa tập kiểm tra
-  features.py            đặc trưng thống kê: ADF, chu kỳ mùa vụ, độ mạnh mùa vụ, CV, mức dịch chuyển trung bình
-  transforms.py          phép biến đổi: Yeo–Johnson, sai phân, sai phân mùa vụ, chuẩn hóa Welford
-  models.py              DLinear, TSMixer, iTransformer; chọn siêu tham số bằng Optuna
-  graph.py               đồ thị suy luận (đỉnh, cạnh, truy ngược lý do)
-  agents.py              tác tử điều phối AG0 và các tác tử chuyên biệt AG1–AG7
-  inventory.py           chính sách (r, Q), chi phí giải tích, ba kịch bản và mô phỏng Monte Carlo
-  pipeline.py            vòng lặp AgGoT-TS và chọn mô hình theo chi phí cho từng kịch bản
-  benchmark.py           so sánh với Naive, DLinear, TSMixer, iTransformer chạy riêng
-  viz.py                 vẽ đồ thị suy luận và dự báo
-scripts/run_ch3.py       chạy toàn bộ thực nghiệm của Chương 3
-datasets/                dữ liệu nhu cầu
-outputs/                 kết quả dùng trong luận văn
-  ch3_kb/                thực nghiệm chính
-  ch3_kb_noWF/           không dùng chuẩn hóa Welford
-  ch3_kb_corr/           chọn tập gộp theo tương quan sai số
-```
-
 ## Cài đặt
 
 Yêu cầu Python 3.10 trở lên (đã chạy với Python 3.12, CPU).
@@ -91,17 +68,6 @@ Chia theo thời gian: huấn luyện 333 kỳ, xác thực 48 kỳ, kiểm tra 
 | Mô phỏng | N_MC = 500; sai số chuẩn N(0, σ_e²), dùng chung số ngẫu nhiên cho mọi mô hình |
 | Đồ thị và điều phối | B = 3; η = 5; c_ucb = 0,1; λ_c = 1; Θ = 600 giây |
 
-## Kết quả chính (trung bình qua ba seed, tập kiểm tra)
-
-| | So với |  |
-|---|---|---|
-| MSE | TSMixer (mô hình đơn có MSE thấp nhất) | giảm 15,8% |
-| Chi phí mô phỏng | iTransformer | giảm 3,6–3,8% |
-| Chi phí trên nhu cầu thực | iTransformer | giảm 2,8–3,1% |
-
-Chi tiết theo từng seed nằm trong `outputs/ch3_kb/seed*/`: đồ thị suy luận (`nodes.csv`, `edges.csv`, `graph.png`),
-nhật ký các bước (`log.csv`), lời giải thích truy ngược (`explain.txt`), các ứng viên và chính sách (`candidates_val.csv`,
-`test_Bplus.csv`, `summary.json`) và dự báo (`forecast_val.csv`, `forecast_test.csv`).
 
 ## Trích dẫn
 
